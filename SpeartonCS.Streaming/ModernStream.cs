@@ -62,7 +62,7 @@ public abstract class ModernStream : Stream
 #if NET8_0_OR_GREATER
         return TaskToAsyncResult.Begin(ReadAsync(buffer.AsMemory(offset, count)).AsTask(), callback, state);
 #else
-        return Compability.Net67.TaskToAsyncResult.Begin(ReadAsync(buffer.AsMemory(offset, count)).AsTask(), callback, state);
+        return Compatibility.Net67.TaskToAsyncResult.Begin(ReadAsync(buffer.AsMemory(offset, count)).AsTask(), callback, state);
 #endif
     }
     /// <inheritdoc/>
@@ -72,7 +72,7 @@ public abstract class ModernStream : Stream
 #if NET8_0_OR_GREATER
         TaskToAsyncResult.End<int>(asyncResult);
 #else
-        Compability.Net67.TaskToAsyncResult.End<int>(asyncResult);
+        Compatibility.Net67.TaskToAsyncResult.End<int>(asyncResult);
 #endif
 
     /// <inheritdoc/>
@@ -83,7 +83,7 @@ public abstract class ModernStream : Stream
 #if NET8_0_OR_GREATER
         return TaskToAsyncResult.Begin(WriteAsync(buffer.AsMemory(offset, count)).AsTask(), callback, state);
 #else
-        return Compability.Net67.TaskToAsyncResult.Begin(WriteAsync(buffer.AsMemory(offset, count)).AsTask(), callback, state);
+        return Compatibility.Net67.TaskToAsyncResult.Begin(WriteAsync(buffer.AsMemory(offset, count)).AsTask(), callback, state);
 #endif
     }
     /// <inheritdoc/>
@@ -93,7 +93,7 @@ public abstract class ModernStream : Stream
 #if NET8_0_OR_GREATER
         TaskToAsyncResult.End(asyncResult);
 #else
-        Compability.Net67.TaskToAsyncResult.End(asyncResult);
+        Compatibility.Net67.TaskToAsyncResult.End(asyncResult);
 #endif
 
     #endregion

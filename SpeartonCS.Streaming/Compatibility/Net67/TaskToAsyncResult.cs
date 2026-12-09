@@ -2,7 +2,7 @@
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
-namespace SpeartonCS.Streaming.Compability.Net67;
+namespace SpeartonCS.Streaming.Compatibility.Net67;
 
 /// <summary>
 /// SOURCE FROM .NET BCL, NOTHING WAS CHANGED, BUT REMOVED #if NET6_0_OR_GREATER.

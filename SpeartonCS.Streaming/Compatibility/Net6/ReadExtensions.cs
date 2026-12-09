@@ -2,7 +2,7 @@
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
-namespace SpeartonCS.Streaming.Compability.Net6;
+namespace SpeartonCS.Streaming.Compatibility.Net6;
 
 /// <summary>
 /// SOURCE FROM .NET BCL, NOTHING WAS CHANGED

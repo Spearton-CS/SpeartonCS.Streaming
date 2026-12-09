@@ -42,9 +42,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-	<Folder Include="Compability\Net6\" />
-	<Folder Include="Compability\Net67\" />
-    <Folder Include="Compability\Net7\" />
+    <Folder Include="Compatibility\Net7\" />
   </ItemGroup>
 
 </Project>
