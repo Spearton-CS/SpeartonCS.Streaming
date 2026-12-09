@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net6.0;net7.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings> 
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
+
+	<IsAotCompatible>True</IsAotCompatible>
+	  
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	  
+    <Title>SpeartonCS.Streaming</Title>
+    <Authors>SpeartonCS</Authors>
+    <Description>.NET 6-11 additional streams and other types for System.IO</Description>
+    <PackageTags>net6.0;net7.0;net8.0;net9.0;net10.0;net11.0;dotnet;net;6;7;8;9;10;11;streaming;stream;io;system;additional;extension;extended;new;managed;safe</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)'=='net6.0'">
+    <WarningLevel>5</WarningLevel>
+  </PropertyGroup>
+	
+  <PropertyGroup Condition="'$(TargetFramework)'=='net7.0'">
+    <WarningLevel>6</WarningLevel>
+  </PropertyGroup>
+	
+  <PropertyGroup Condition="'$(TargetFramework)'=='net8.0'">
+    <WarningLevel>7</WarningLevel>
+  </PropertyGroup>
+	
+  <PropertyGroup Condition="'$(TargetFramework)'=='net9.0'">
+    <WarningLevel>8</WarningLevel>
+  </PropertyGroup>
+	
+  <PropertyGroup Condition="'$(TargetFramework)'=='net10.0'">
+    <WarningLevel>9</WarningLevel>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)'=='net11.0'">
+    <WarningLevel>10</WarningLevel>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<Folder Include="Compability\Net6\" />
+	<Folder Include="Compability\Net67\" />
+    <Folder Include="Compability\Net7\" />
+  </ItemGroup>
+
+</Project>
