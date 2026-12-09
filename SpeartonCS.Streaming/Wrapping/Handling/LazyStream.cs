@@ -1,6 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 
-namespace SpeartonCS.Streaming.Wrapping;
+namespace SpeartonCS.Streaming.Wrapping.Handling;
 
 /// <summary>
 /// <see cref="WrappingStream{TUnderlying}"/>, but <see cref="WrappingStream{TUnderlying}.UnderlyingStream"/> is got lazy on-demand (first Read or Write)

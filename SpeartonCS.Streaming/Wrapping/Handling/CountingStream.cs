@@ -1,6 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 
-namespace SpeartonCS.Streaming.Wrapping;
+namespace SpeartonCS.Streaming.Wrapping.Handling;
 
 /// <summary>
 /// <see cref="ModernStream"/> that counts <see cref="BytesRead"/> and <see cref="BytesWritten"/>

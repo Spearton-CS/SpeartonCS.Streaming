@@ -1,4 +1,4 @@
-﻿namespace SpeartonCS.Streaming.Wrapping;
+﻿namespace SpeartonCS.Streaming.Wrapping.Mutating;
 
 /// <summary>
 /// <see cref="WrappingStream{TUnderlying}"/> that transforms input and output (e.g.: XOR) to/from <see cref="WrappingStream{TUnderlying}.UnderlyingStream"/>

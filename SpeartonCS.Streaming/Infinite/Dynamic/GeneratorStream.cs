@@ -1,6 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 
-namespace SpeartonCS.Streaming.Infinite;
+namespace SpeartonCS.Streaming.Infinite.Dynamic;
 
 /// <summary>
 /// <see cref="ModernStream"/> that always fills result of <see cref="GeneratorFunc"/> and <see cref="GeneratorAsyncFunc"/> when reading. Can't write

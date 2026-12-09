@@ -43,6 +43,8 @@
 
   <ItemGroup>
     <Folder Include="Compatibility\Net7\" />
+    <Folder Include="Wrapping\Ignoring\" />
+    <Folder Include="Wrapping\Restricting\" />
   </ItemGroup>
 
 </Project>

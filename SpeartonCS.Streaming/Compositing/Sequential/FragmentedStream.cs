@@ -1,4 +1,4 @@
-﻿namespace SpeartonCS.Streaming.Compositing;
+﻿namespace SpeartonCS.Streaming.Compositing.Sequential;
 
 /// <summary>
 /// <see cref="CompositingStream{TInput, TOutput}"/> of <see cref="Fragments"/>. Uses strong order from 0 offset to end of array. Non-expandable

@@ -1,12 +1,12 @@
-﻿namespace SpeartonCS.Streaming.Infinite;
+﻿namespace SpeartonCS.Streaming.Infinite.Fixed;
 
 /// <summary>
-/// <see cref="ModernStream"/> that always returns fills <see cref="FillByte"/> when reading. Can't write
+/// <see cref="ModernStream"/> that always fills <see cref="Pattern"/> (cycled) when reading. Can't write
 /// </summary>
 [Obsolete("To be implemented")]
-public class FillStream : ModernStream, IReadableStream<FillStream>, IInfiniteStream<FillStream>
+public class PatternStream : ModernStream, IReadableStream<PatternStream>, IInfiniteStream<PatternStream>
 {
-    public byte FillByte { get; }
+    public ReadOnlyMemory<byte> Pattern { get; }
 
     public override bool CanRead => throw new NotImplementedException();
 

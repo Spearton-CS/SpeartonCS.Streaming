@@ -1,4 +1,4 @@
-﻿namespace SpeartonCS.Streaming.Compositing;
+﻿namespace SpeartonCS.Streaming.Compositing.Mirrored;
 
 /// <summary>
 /// <see cref="CompositingStream{TInput, TOutput}"/> of <see cref="UnderlyingStreams"/> parallel streams. On read returns result of last <typeparamref name="TParallel"/> and reads from each. On write writes to each.

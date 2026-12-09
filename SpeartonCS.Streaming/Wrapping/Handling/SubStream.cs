@@ -1,4 +1,4 @@
-﻿namespace SpeartonCS.Streaming.Wrapping;
+﻿namespace SpeartonCS.Streaming.Wrapping.Handling;
 
 /// <summary>
 /// <see cref="WrappingStream{TUnderlying}"/>, but limited by <see cref="SubStart"/> and <see cref="SubLength"/>

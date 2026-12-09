@@ -1,6 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 
-namespace SpeartonCS.Streaming.Infinite;
+namespace SpeartonCS.Streaming.Infinite.Dynamic;
 
 /// <summary>
 /// <see cref="GeneratorStream"/> that always fills <see cref="Random.NextBytes(Span{byte})"/> when reading. Can't write

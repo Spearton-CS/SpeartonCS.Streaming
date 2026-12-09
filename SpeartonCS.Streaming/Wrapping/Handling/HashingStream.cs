@@ -1,4 +1,4 @@
-﻿namespace SpeartonCS.Streaming.Wrapping;
+﻿namespace SpeartonCS.Streaming.Wrapping.Handling;
 
 /// <summary>
 /// <see cref="WrappingStream{TUnderlying}"/> that calculates <see cref="Hash"/> incrementally when reading <see cref="UnderlyingStream"/>

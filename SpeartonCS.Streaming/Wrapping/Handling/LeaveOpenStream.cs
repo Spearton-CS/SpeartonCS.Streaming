@@ -1,6 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 
-namespace SpeartonCS.Streaming.Wrapping;
+namespace SpeartonCS.Streaming.Wrapping.Handling;
 
 /// <summary>
 /// <see cref="WrappingStream{TUnderlying}"/> that keeps <see cref="WrappingStream{TUnderlying}.UnderlyingStream"/> open anyway, but remembers if THAT WRAPPER was closed.

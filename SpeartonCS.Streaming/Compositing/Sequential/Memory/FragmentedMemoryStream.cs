@@ -1,16 +1,11 @@
-﻿namespace SpeartonCS.Streaming.Compositing;
+﻿namespace SpeartonCS.Streaming.Compositing.Sequential.Memory;
 
 /// <summary>
-/// <see cref="CompositingStream{TInput, TOutput}"/> that writes to <see cref="OutputStream"/>, but reads from <see cref="InputStream"/>
+/// <see cref="ModernStream"/> of <see cref="Memory{T}"/>[]. Uses strong order from 0 offset to end of array. Non-expandable.
 /// </summary>
 [Obsolete("To be implemented")]
-public class TwoWayStream<TInput, TOutput> : CompositingStream<TInput, TOutput>
-    where TInput : Stream
-    where TOutput : Stream
+public class FragmentedMemoryStream : ModernStream
 {
-    public TInput InputStream { get; protected set; }
-    public TOutput OutputStream { get; protected set; }
-
     public override bool CanRead => throw new NotImplementedException();
 
     public override bool CanSeek => throw new NotImplementedException();
@@ -20,16 +15,6 @@ public class TwoWayStream<TInput, TOutput> : CompositingStream<TInput, TOutput>
     public override long Length => throw new NotImplementedException();
 
     public override long Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-
-    public override IEnumerable<TInput> AsInputEnumerable()
-    {
-        throw new NotImplementedException();
-    }
-
-    public override IEnumerable<TOutput> AsOutputEnumerable()
-    {
-        throw new NotImplementedException();
-    }
 
     public override void Flush()
     {

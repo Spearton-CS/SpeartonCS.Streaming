@@ -1,4 +1,4 @@
-﻿namespace SpeartonCS.Streaming.Wrapping;
+﻿namespace SpeartonCS.Streaming.Wrapping.Mutating;
 
 /// <summary>
 /// <see cref="WrappingStream{TUnderlying}"/>, but on write writes Postfix after input.

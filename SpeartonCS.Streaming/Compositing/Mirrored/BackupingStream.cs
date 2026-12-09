@@ -1,4 +1,4 @@
-﻿namespace SpeartonCS.Streaming.Compositing;
+﻿namespace SpeartonCS.Streaming.Compositing.Mirrored;
 
 /// <summary>
 /// <see cref="CompositingStream{TInput, TOutput}"/> that writes <typeparamref name="TBackup"/> when reads <typeparamref name="TSource"/>.

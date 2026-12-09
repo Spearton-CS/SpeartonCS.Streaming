@@ -1,16 +1,15 @@
-﻿namespace SpeartonCS.Streaming.Compositing;
+﻿namespace SpeartonCS.Streaming.Compositing.Directional;
 
 /// <summary>
-/// <see cref="CompositingStream{TInput, TOutput}"/> that uses <see cref="BeforeSpillUnderlyingStream"/> until reach <see cref="SpillPosition"/>, then uses <see cref="AfterSpillUnderlyingStream"/>
+/// <see cref="CompositingStream{TInput, TOutput}"/> that writes to <see cref="OutputStream"/>, but reads from <see cref="InputStream"/>
 /// </summary>
 [Obsolete("To be implemented")]
-public class SpillStream<TBeforeSpill, TAfterSpill> : CompositingStream<Stream, Stream>
-    where TBeforeSpill : Stream
-    where TAfterSpill : Stream
+public class TwoWayStream<TInput, TOutput> : CompositingStream<TInput, TOutput>
+    where TInput : Stream
+    where TOutput : Stream
 {
-    public TBeforeSpill BeforeSpillUnderlyingStream { get; protected set; }
-    public TAfterSpill AfterSpillUnderlyingStream { get; protected set; }
-    public long SpillPosition { get; protected set; }
+    public TInput InputStream { get; protected set; }
+    public TOutput OutputStream { get; protected set; }
 
     public override bool CanRead => throw new NotImplementedException();
 
@@ -22,12 +21,12 @@ public class SpillStream<TBeforeSpill, TAfterSpill> : CompositingStream<Stream, 
 
     public override long Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
-    public override IEnumerable<Stream> AsInputEnumerable()
+    public override IEnumerable<TInput> AsInputEnumerable()
     {
         throw new NotImplementedException();
     }
 
-    public override IEnumerable<Stream> AsOutputEnumerable()
+    public override IEnumerable<TOutput> AsOutputEnumerable()
     {
         throw new NotImplementedException();
     }
