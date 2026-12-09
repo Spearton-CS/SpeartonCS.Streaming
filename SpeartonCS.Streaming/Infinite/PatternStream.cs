@@ -4,7 +4,7 @@
 /// <see cref="ModernStream"/> that always fills <see cref="Pattern"/> (cycled) when reading. Can't write
 /// </summary>
 [Obsolete("To be implemented")]
-public class PatternStream : ModernStream, IReadableStream
+public class PatternStream : ModernStream, IReadableStream<PatternStream>, IInfiniteStream<PatternStream>
 {
     public ReadOnlyMemory<byte> Pattern { get; }
 

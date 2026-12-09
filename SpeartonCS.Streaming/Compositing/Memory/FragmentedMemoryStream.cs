@@ -1,4 +1,4 @@
-﻿namespace SpeartonCS.Streaming.Memory;
+﻿namespace SpeartonCS.Streaming.Compositing.Memory;
 
 /// <summary>
 /// <see cref="ModernStream"/> of <see cref="Memory{T}"/>[]. Uses strong order from 0 offset to end of array. Non-expandable.

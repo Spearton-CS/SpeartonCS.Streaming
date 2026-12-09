@@ -4,7 +4,7 @@
 /// <see cref="ModernStream"/> that always returns fills <see cref="FillByte"/> when reading. Can't write
 /// </summary>
 [Obsolete("To be implemented")]
-public class FillStream : ModernStream, IReadableStream
+public class FillStream : ModernStream, IReadableStream<FillStream>, IInfiniteStream<FillStream>
 {
     public byte FillByte { get; }
 

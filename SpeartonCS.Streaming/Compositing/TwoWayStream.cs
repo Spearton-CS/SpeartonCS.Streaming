@@ -1,13 +1,15 @@
 ﻿namespace SpeartonCS.Streaming.Compositing;
 
 /// <summary>
-/// <see cref="ModernStream"/> that writes to <see cref="OutputStream"/>, but reads from <see cref="InputStream"/>
+/// <see cref="CompositingStream{TInput, TOutput}"/> that writes to <see cref="OutputStream"/>, but reads from <see cref="InputStream"/>
 /// </summary>
 [Obsolete("To be implemented")]
-public class TwoWayStream : ModernStream
+public class TwoWayStream<TInput, TOutput> : CompositingStream<TInput, TOutput>
+    where TInput : Stream
+    where TOutput : Stream
 {
-    public Stream InputStream { get; }
-    public Stream OutputStream { get; }
+    public TInput InputStream { get; protected set; }
+    public TOutput OutputStream { get; protected set; }
 
     public override bool CanRead => throw new NotImplementedException();
 
@@ -18,6 +20,16 @@ public class TwoWayStream : ModernStream
     public override long Length => throw new NotImplementedException();
 
     public override long Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+    public override IEnumerable<TInput> AsInputEnumerable()
+    {
+        throw new NotImplementedException();
+    }
+
+    public override IEnumerable<TOutput> AsOutputEnumerable()
+    {
+        throw new NotImplementedException();
+    }
 
     public override void Flush()
     {

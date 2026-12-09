@@ -1,14 +1,16 @@
 ﻿namespace SpeartonCS.Streaming.Compositing;
 
 /// <summary>
-/// <see cref="ModernStream"/> that uses <see cref="BeforeSpillUnderlyingStream"/> until reach <see cref="SpillPosition"/>, then uses <see cref="AfterSpillUnderlyingStream"/>
+/// <see cref="CompositingStream{TInput, TOutput}"/> that uses <see cref="BeforeSpillUnderlyingStream"/> until reach <see cref="SpillPosition"/>, then uses <see cref="AfterSpillUnderlyingStream"/>
 /// </summary>
 [Obsolete("To be implemented")]
-public class SpillStream : ModernStream
+public class SpillStream<TBeforeSpill, TAfterSpill> : CompositingStream<Stream, Stream>
+    where TBeforeSpill : Stream
+    where TAfterSpill : Stream
 {
-    public Stream BeforeSpillUnderlyingStream { get; }
-    public Stream AfterSpillUnderlyingStream { get; }
-    public long SpillPosition { get; }
+    public TBeforeSpill BeforeSpillUnderlyingStream { get; protected set; }
+    public TAfterSpill AfterSpillUnderlyingStream { get; protected set; }
+    public long SpillPosition { get; protected set; }
 
     public override bool CanRead => throw new NotImplementedException();
 
@@ -19,6 +21,16 @@ public class SpillStream : ModernStream
     public override long Length => throw new NotImplementedException();
 
     public override long Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+    public override IEnumerable<Stream> AsInputEnumerable()
+    {
+        throw new NotImplementedException();
+    }
+
+    public override IEnumerable<Stream> AsOutputEnumerable()
+    {
+        throw new NotImplementedException();
+    }
 
     public override void Flush()
     {

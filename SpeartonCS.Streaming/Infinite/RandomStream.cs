@@ -5,7 +5,7 @@ namespace SpeartonCS.Streaming.Infinite;
 /// <summary>
 /// <see cref="GeneratorStream"/> that always fills <see cref="Random.NextBytes(Span{byte})"/> when reading. Can't write
 /// </summary>
-public class RandomStream : GeneratorStream, IReadableStream
+public class RandomStream : GeneratorStream, IReadableStream<RandomStream>, IInfiniteStream<RandomStream>
 {
     public RandomStream() : this(Random.Shared) { }
     public RandomStream(Random generatorRandom) : base(GeneratorRandomFunc, GeneratorRandomAsyncFunc)

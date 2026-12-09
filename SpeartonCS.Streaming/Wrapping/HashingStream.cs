@@ -1,10 +1,16 @@
 ﻿namespace SpeartonCS.Streaming.Wrapping;
 
 /// <summary>
-/// <see cref="ModernStream"/> that calculates <see cref="Hash"/> incrementally when reading <see cref="UnderlyingStream"/>
+/// <see cref="WrappingStream{TUnderlying}"/> that calculates <see cref="Hash"/> incrementally when reading <see cref="UnderlyingStream"/>
 /// </summary>
-public abstract class HashingStream : ModernStream
+public abstract class HashingStream<TUnderlying> : WrappingStream<TUnderlying>
+    where TUnderlying : Stream
 {
-    public abstract Stream UnderlyingStream { get; }
+    /// <summary>
+    /// Sets <see cref="WrappingStream{TUnderlying}.UnderlyingStream"/> without checks.
+    /// </summary>
+    /// <param name="underlying"></param>
+    protected HashingStream(TUnderlying underlying) : base(underlying) { }
+
     public abstract byte[] Hash { get; protected set; }
 }

@@ -1,14 +1,15 @@
 ﻿namespace SpeartonCS.Streaming.Compositing;
 
 /// <summary>
-/// <see cref="ModernStream"/> of <see cref="Stream"/>[] parallel streams. On read returns result of last <see cref="Stream"/> and reads from each. On write writes to each.
+/// <see cref="CompositingStream{TInput, TOutput}"/> of <see cref="UnderlyingStreams"/> parallel streams. On read returns result of last <typeparamref name="TParallel"/> and reads from each. On write writes to each.
 /// </summary>
 [Obsolete("To be implemented")]
-public class ParallelStream : ModernStream
+public class ParallelStream<TParallel> : CompositingStream<TParallel, TParallel>
+    where TParallel : Stream
 {
-    public Stream[] UnderlyingStreams { get; }
-    public virtual bool ParallelReadAllowed { get; }
-    public virtual bool ParallelWriteAllowed { get; }
+    public TParallel[] UnderlyingStreams { get; protected set; }
+    public bool ParallelReadAllowed { get; protected set; }
+    public bool ParallelWriteAllowed { get; protected set; }
 
     public override bool CanRead => throw new NotImplementedException();
 
@@ -19,6 +20,9 @@ public class ParallelStream : ModernStream
     public override long Length => throw new NotImplementedException();
 
     public override long Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+    public override IEnumerable<TParallel> AsInputEnumerable() => UnderlyingStreams;
+    public override IEnumerable<TParallel> AsOutputEnumerable() => UnderlyingStreams;
 
     public override void Flush()
     {

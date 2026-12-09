@@ -1,13 +1,16 @@
 ﻿namespace SpeartonCS.Streaming.Compositing;
 
 /// <summary>
-/// <see cref="ModernStream"/> that writes <see cref="UnderlyingBackupStream"/> when reads <see cref="UnderlyingSourceStream"/>. On write uses both <see cref="UnderlyingSourceStream"/> and <see cref="UnderlyingBackupStream"/>
+/// <see cref="CompositingStream{TInput, TOutput}"/> that writes <typeparamref name="TBackup"/> when reads <typeparamref name="TSource"/>.
+/// On write uses both <typeparamref name="TSource"/> and <typeparamref name="TBackup"/>
 /// </summary>
 [Obsolete("To be implemented")]
-public class BackupingStream : ModernStream
+public class BackupingStream<TSource, TBackup> : CompositingStream<TSource, Stream>
+    where TSource : Stream
+    where TBackup : Stream
 {
-    public Stream UnderlyingSourceStream { get; }
-    public Stream UnderlyingBackupStream { get; }
+    public TSource UnderlyingSourceStream { get; protected set; }
+    public TBackup UnderlyingBackupStream { get; protected set; }
 
     public override bool CanRead => throw new NotImplementedException();
 
@@ -18,6 +21,16 @@ public class BackupingStream : ModernStream
     public override long Length => throw new NotImplementedException();
 
     public override long Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+    public override IEnumerable<TSource> AsInputEnumerable()
+    {
+        throw new NotImplementedException();
+    }
+
+    public override IEnumerable<Stream> AsOutputEnumerable()
+    {
+        throw new NotImplementedException();
+    }
 
     public override void Flush()
     {

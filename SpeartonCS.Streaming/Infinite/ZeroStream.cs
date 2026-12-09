@@ -4,7 +4,7 @@
 /// <see cref="ModernStream"/> that always returns zeroes when reading. Can't write
 /// </summary>
 [Obsolete("To be implemented")]
-public class ZeroStream : ModernStream, IReadableStream
+public class ZeroStream : ModernStream, IReadableStream<ZeroStream>, IInfiniteStream<ZeroStream>
 {
     public override bool CanRead => throw new NotImplementedException();
 

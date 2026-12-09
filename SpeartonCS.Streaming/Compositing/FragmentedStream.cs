@@ -1,12 +1,13 @@
 ﻿namespace SpeartonCS.Streaming.Compositing;
 
 /// <summary>
-/// <see cref="ModernStream"/> of <see cref="Fragments"/>. Uses strong order from 0 offset to end of array.
+/// <see cref="CompositingStream{TInput, TOutput}"/> of <see cref="Fragments"/>. Uses strong order from 0 offset to end of array. Non-expandable
 /// </summary>
 [Obsolete("To be implemented")]
-public class FragmentedStream : ModernStream
+public class FragmentedStream<TFragment> : CompositingStream<TFragment, TFragment>
+    where TFragment : Stream
 {
-    public Stream[] Fragments { get; }
+    public TFragment[] Fragments { get; protected set; }
 
     public override bool CanRead => throw new NotImplementedException();
 
@@ -17,6 +18,9 @@ public class FragmentedStream : ModernStream
     public override long Length => throw new NotImplementedException();
 
     public override long Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+    public override IEnumerable<TFragment> AsInputEnumerable() => Fragments;
+    public override IEnumerable<TFragment> AsOutputEnumerable() => Fragments;
 
     public override void Flush()
     {

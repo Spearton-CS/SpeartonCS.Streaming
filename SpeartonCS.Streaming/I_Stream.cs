@@ -3,7 +3,8 @@
 /// <summary>
 /// <see langword="interface"/> for generic-constainting or <see langword="is"/>-patterning on <see cref="Stream"/>s
 /// </summary>
-public interface ILengthableStream
+public interface ILengthableStream<TSelf>
+    where TSelf : Stream, ILengthableStream<TSelf>
 {
     /// <summary>
     /// Always when not <see cref="Stream.Close"/>d returns value
@@ -14,7 +15,8 @@ public interface ILengthableStream
 /// <summary>
 /// <see langword="interface"/> for generic-constainting or <see langword="is"/>-patterning on <see cref="Stream"/>s
 /// </summary>
-public interface ISeekableStream
+public interface ISeekableStream<TSelf>
+    where TSelf : Stream, ISeekableStream<TSelf>
 {
     /// <summary>
     /// Always returns true when not <see cref="Stream.Close"/>d
@@ -33,58 +35,24 @@ public interface ISeekableStream
 /// <summary>
 /// <see langword="interface"/> for generic-constainting or <see langword="is"/>-patterning on <see cref="Stream"/>s
 /// </summary>
-public interface IReadableStream
+public interface IReadableStream<TSelf>
+    where TSelf : Stream, IReadableStream<TSelf>
 {
     /// <summary>
     /// Always returns true when not <see cref="Stream.Close"/>d
     /// </summary>
     public bool CanRead { get; }
-
-    public bool CanTimeout { get; }
-    public int ReadTimeout { get; set; }
-
-    public void CopyTo(Stream destination, int bufferSize);
-    public Task CopyToAsync(Stream destination, int bufferSize, CancellationToken ct);
-
-    public int ReadByte();
-    public int Read(byte[] buffer, int offset, int count);
-    public int Read(Span<byte> buffer);
-
-    public IAsyncResult BeginRead(byte[] buffer, int offset, int count, AsyncCallback? callback, object? state);
-    public int EndRead(IAsyncResult asyncResult);
-    public Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken ct);
-    public ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken ct = default);
-
-#if NET7_0_OR_GREATER
-    public void ReadExactly(Span<byte> buffer);
-    public void ReadExactly(byte[] buffer, int offset, int count);
-    public int ReadAtLeast(Span<byte> buffer, int minimumBytes, bool throwOnEndOfStream = true);
-
-    public ValueTask ReadExactlyAsync(Memory<byte> buffer, CancellationToken ct = default);
-    public ValueTask ReadExactlyAsync(byte[] buffer, int offset, int count, CancellationToken ct = default);
-    public ValueTask<int> ReadAtLeastAsync(Memory<byte> buffer, int minimumBytes, bool throwOnEndOfStream = true, CancellationToken ct = default);
-#endif
 }
 
 /// <summary>
 /// <see langword="interface"/> for generic-constainting or <see langword="is"/>-patterning on <see cref="Stream"/>s
 /// </summary>
 /// <typeparam name="TSelf"></typeparam>
-/// <typeparam name="TUnderlying"></typeparam>
-public interface IWrappingStream<TSelf, TUnderlying>
-    where TSelf : Wrapping.WrappingStream<TUnderlying>, IWrappingStream<TSelf, TUnderlying>
-    where TUnderlying : Stream
+public interface IWriteableStream<TSelf>
+    where TSelf : Stream, IWriteableStream<TSelf>
 {
-    public TUnderlying UnderlyingStream { get; }
-
-#if NET7_0_OR_GREATER
-    ///// <summary>
-    ///// Indicates when <see cref="Wrap(Stream)"/> is implemented and able to use.
-    ///// </summary>
-    //public abstract static bool WrapImplemented { get; }
     /// <summary>
-    /// Simplest way to wrap. Means default or none parameters.
+    /// Always returns true when not <see cref="Stream.Close"/>d
     /// </summary>
-    public abstract static TSelf Wrap(TUnderlying underlying);
-#endif
+    public bool CanWrite { get; }
 }
