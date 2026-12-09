@@ -1,191 +1,190 @@
-﻿namespace SpeartonCS.Streaming.Wrapping;
+﻿using System.Runtime.CompilerServices;
+
+namespace SpeartonCS.Streaming.Wrapping;
 
 /// <summary>
-/// <see cref="ModernStream"/> wrapping <see cref="UnderlyingStream"/> and keeps it open anyway, but remembers if THAT WRAPPER was closed.
+/// <see cref="WrappingStream{TUnderlying}"/> that keeps <see cref="WrappingStream{TUnderlying}.UnderlyingStream"/> open anyway, but remembers if THAT WRAPPER was closed.
 /// </summary>
-public class LeaveOpenStream : ModernStream
+public class LeaveOpenStream<TUnderlying> : WrappingStream<TUnderlying>, IWrappingStream<LeaveOpenStream<TUnderlying>, TUnderlying>
+    where TUnderlying : Stream
 {
-    public LeaveOpenStream(Stream underlying)
-    {
-        ArgumentNullException.ThrowIfNull(underlying, nameof(underlying));
-        UnderlyingStream = underlying;
-    }
+    public LeaveOpenStream(TUnderlying underlying) : base(underlying ?? throw new ArgumentNullException(nameof(underlying))) { }
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public static LeaveOpenStream<TUnderlying> Wrap(TUnderlying underlying) => new(underlying);
 
-    public Stream UnderlyingStream { get; }
-    public virtual bool WrapperClosed { get; set; }
+    public bool WrapperClosed { get; set; }
 
+    #region LeaveOpen
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override void Close() => WrapperClosed = true;
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     protected override void Dispose(bool disposing) => WrapperClosed = true;
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override ValueTask DisposeAsync()
     {
         WrapperClosed = true;
         return ValueTask.CompletedTask;
     }
 
-    public override bool CanRead => !WrapperClosed && UnderlyingStream.CanRead;
-    public override bool CanSeek => !WrapperClosed && UnderlyingStream.CanSeek;
-    public override bool CanWrite => !WrapperClosed && UnderlyingStream.CanWrite;
+    #endregion
 
-    public override bool CanTimeout => !WrapperClosed && UnderlyingStream.CanTimeout;
+    #region Properties
+
+    /// <inheritdoc/>
+    public override bool CanRead
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+        get => !WrapperClosed && UnderlyingStream.CanRead;
+    }
+    /// <inheritdoc/>
+    public override bool CanSeek
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+        get => !WrapperClosed && UnderlyingStream.CanSeek;
+    }
+    /// <inheritdoc/>
+    public override bool CanWrite
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+        get => !WrapperClosed && UnderlyingStream.CanWrite;
+    }
+    /// <inheritdoc/>
+    public override bool CanTimeout
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+        get => !WrapperClosed && UnderlyingStream.CanTimeout;
+    }
+
+    /// <inheritdoc/>
     public override int ReadTimeout
     {
-        get => WrapperClosed ? throw new ObjectDisposedException(nameof(LeaveOpenStream)) : UnderlyingStream.ReadTimeout;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+        get => WrapperClosed ? throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>)) : UnderlyingStream.ReadTimeout;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
         set
         {
             if (WrapperClosed)
-                throw new ObjectDisposedException(nameof(LeaveOpenStream));
+                throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>));
             UnderlyingStream.ReadTimeout = value;
         }
     }
+    /// <inheritdoc/>
     public override int WriteTimeout
     {
-        get => WrapperClosed ? throw new ObjectDisposedException(nameof(LeaveOpenStream)) : UnderlyingStream.WriteTimeout;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+        get => WrapperClosed ? throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>)) : UnderlyingStream.WriteTimeout;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
         set
         {
             if (WrapperClosed)
-                throw new ObjectDisposedException(nameof(LeaveOpenStream));
+                throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>));
             UnderlyingStream.WriteTimeout = value;
         }
     }
 
-    public override long Length => WrapperClosed ? throw new ObjectDisposedException(nameof(LeaveOpenStream)) : UnderlyingStream.Length;
-    public override void SetLength(long value)
+    /// <inheritdoc/>
+    public override long Length
     {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        UnderlyingStream.SetLength(value);
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+        get => WrapperClosed ? throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>)) : UnderlyingStream.Length;
     }
+    /// <inheritdoc/>
     public override long Position
     {
-        get => WrapperClosed ? throw new ObjectDisposedException(nameof(LeaveOpenStream)) : UnderlyingStream.Position;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+        get => WrapperClosed ? throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>)) : UnderlyingStream.Position;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
         set
         {
             if (WrapperClosed)
-                throw new ObjectDisposedException(nameof(LeaveOpenStream));
+                throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>));
             UnderlyingStream.Position = value;
         }
     }
+
+    #endregion
+
+    #region Manage
+
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public override void SetLength(long value)
+    {
+        if (WrapperClosed)
+            throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>));
+        UnderlyingStream.SetLength(value);
+    }
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override long Seek(long offset, SeekOrigin origin)
     {
         if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
+            throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>));
         return UnderlyingStream.Seek(offset, origin);
     }
 
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override void Flush()
     {
         if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
+            return;
         UnderlyingStream.Flush();
     }
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override Task FlushAsync(CancellationToken cancellationToken)
     {
         if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
+            return Task.CompletedTask;
         return UnderlyingStream.FlushAsync(cancellationToken);
     }
 
-    public override int Read(byte[] buffer, int offset, int count)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        return UnderlyingStream.Read(buffer, offset, count);
-    }
-    public override void Write(byte[] buffer, int offset, int count)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        UnderlyingStream.Write(buffer, offset, count);
-    }
+    #endregion
 
+    #region Read
+
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override int Read(Span<byte> buffer)
     {
         if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
+            throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>));
         return UnderlyingStream.Read(buffer);
     }
-    public override void Write(ReadOnlySpan<byte> buffer)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        UnderlyingStream.Write(buffer);
-    }
 
-    public override int ReadByte()
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        return UnderlyingStream.ReadByte();
-    }
-    public override void WriteByte(byte value)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        UnderlyingStream.WriteByte(value);
-    }
-
-    public override IAsyncResult BeginRead(byte[] buffer, int offset, int count, AsyncCallback? callback, object? state)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        return UnderlyingStream.BeginRead(buffer, offset, count, callback, state);
-    }
-    public override IAsyncResult BeginWrite(byte[] buffer, int offset, int count, AsyncCallback? callback, object? state)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        return UnderlyingStream.BeginWrite(buffer, offset, count, callback, state);
-    }
-
-    public override int EndRead(IAsyncResult asyncResult)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        return UnderlyingStream.EndRead(asyncResult);
-    }
-    public override void EndWrite(IAsyncResult asyncResult)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        UnderlyingStream.EndWrite(asyncResult);
-    }
-
-    public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        return UnderlyingStream.ReadAsync(buffer, offset, count, cancellationToken);
-    }
-    public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        return UnderlyingStream.WriteAsync(buffer, offset, count, cancellationToken);
-    }
-
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
     {
         if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
+            throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>));
         return UnderlyingStream.ReadAsync(buffer, cancellationToken);
     }
+
+    #endregion
+
+    #region Write
+
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public override void Write(ReadOnlySpan<byte> buffer)
+    {
+        if (WrapperClosed)
+            throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>));
+        UnderlyingStream.Write(buffer);
+    }
+
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
     {
         if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
+            throw new ObjectDisposedException(nameof(LeaveOpenStream<TUnderlying>));
         return UnderlyingStream.WriteAsync(buffer, cancellationToken);
     }
 
-    public override void CopyTo(Stream destination, int bufferSize)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        UnderlyingStream.CopyTo(destination, bufferSize);
-    }
-    public override Task CopyToAsync(Stream destination, int bufferSize, CancellationToken cancellationToken)
-    {
-        if (WrapperClosed)
-            throw new ObjectDisposedException(nameof(LeaveOpenStream));
-        return UnderlyingStream.CopyToAsync(destination, bufferSize, cancellationToken);
-    }
+    #endregion
 }

@@ -125,19 +125,28 @@ public abstract class ModernStream : Stream
 
     #endregion
 
-    //#region Read|write async
+    #region Read|write async
 
-    ///// <inheritdoc/>
-    //[MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
-    //public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken ct = default) => ReadAsync(buffer.AsMemory(offset, count), ct).AsTask();
-    ///// <inheritdoc/>
-    //public override abstract ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken ct = default);
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken ct = default) => ReadAsync(buffer.AsMemory(offset, count), ct).AsTask();
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken ct = default)
+        => ct.IsCancellationRequested ? ValueTask.FromCanceled<int>(ct) : ValueTask.FromResult(Read(buffer.Span));
 
-    ///// <inheritdoc/>
-    //[MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
-    //public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken ct = default) => WriteAsync(buffer.AsMemory(offset, count), ct).AsTask();
-    ///// <inheritdoc/>
-    //public abstract override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken ct = default);
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken ct = default) => WriteAsync(buffer.AsMemory(offset, count), ct).AsTask();
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken ct = default)
+    {
+        if (ct.IsCancellationRequested)
+            return ValueTask.FromCanceled(ct);
+        Write(buffer.Span);
+        return ValueTask.CompletedTask;
+    }
 
-    //#endregion
+    #endregion
 }
