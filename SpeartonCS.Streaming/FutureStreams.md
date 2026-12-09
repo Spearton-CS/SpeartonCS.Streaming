@@ -20,7 +20,7 @@
 
 # *Wrapping*
 
-- # *Wrapping.Ignore*
+- # *Wrapping.Ignoring*
 
 	- ## IgnoreReadStream
 	- ## IgnoreWriteStream
@@ -38,8 +38,8 @@
 	- ## RestrictCopyStream
 	- ## RestrictGenericStream (every Restrict in [Flags] enum mutable setting)
 
-- # *Wrapping.Handle*
+- # *Wrapping.Handling*
 
 
 
-- # *Wrapping.Mutate*
+- # *Wrapping.Mutating*
