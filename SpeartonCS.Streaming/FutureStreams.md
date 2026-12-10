@@ -1,3 +1,5 @@
+### **It's just ideas, not the plans**
+
 # *Compositing*
 
 - # *Compositing.Sequential*
@@ -37,6 +39,9 @@
 	- ## RestrictLengthStream
 	- ## RestrictCopyStream
 	- ## RestrictGenericStream (every Restrict in [Flags] enum mutable setting)
+	- ## RestrictReadLimitStream
+	- ## RestrictWriteLimitStream
+	- ## RestrictLengthLimitStream _IDK HOW EXACTLY IT CAN LOOK, SO, PROBABLY CAN NOT BE IN 2.0.0_
 
 - # *Wrapping.Handling*
 

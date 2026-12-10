@@ -3,7 +3,6 @@
 /// <summary>
 /// <see cref="WrappingStream{TUnderlying}"/>, but on write writes Prefix, then input and Postfix after it.
 /// </summary>
-[Obsolete("To be implemented")]
 public abstract class PrePostfixStream<TUnderlying> : WrappingStream<TUnderlying>
     where TUnderlying : Stream
 {

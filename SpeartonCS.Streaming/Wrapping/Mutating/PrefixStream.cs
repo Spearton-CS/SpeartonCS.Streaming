@@ -3,7 +3,6 @@
 /// <summary>
 /// <see cref="WrappingStream{TUnderlying}"/>, but on write writes Prefix, then input.
 /// </summary>
-[Obsolete("To be implemented")]
 public abstract class PrefixStream<TUnderlying> : WrappingStream<TUnderlying>
     where TUnderlying : Stream
 {
@@ -15,4 +14,6 @@ public abstract class PrefixStream<TUnderlying> : WrappingStream<TUnderlying>
 
     public abstract bool PrefixIsFixed { get; }
     public abstract ReadOnlyMemory<byte> FixedPrefix { get; }
+
+    public abstract bool TryCalcPrefixSize();
 }

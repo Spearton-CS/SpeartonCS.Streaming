@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Buffers;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace SpeartonCS.Streaming;
@@ -98,6 +99,20 @@ public abstract class ModernStream : Stream
 
     #endregion
 
+    #region Copy
+
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public override void CopyTo(Stream destination, int bufferSize = 8192)
+        => Read(destination, long.MaxValue, bufferSize);
+
+    /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public override Task CopyToAsync(Stream destination, int bufferSize = 8192, CancellationToken cancellationToken = default)
+        => ReadAsync(destination, long.MaxValue, bufferSize, ct: cancellationToken).AsTask();
+
+    #endregion
+
     #region Read|write
 
     /// <inheritdoc/>
@@ -110,6 +125,56 @@ public abstract class ModernStream : Stream
     /// <inheritdoc/>
     public override abstract int Read(Span<byte> buffer);
 
+    /// <summary>
+    /// Reads this <see cref="ModernStream"/> into <paramref name="output"/>.
+    /// As default uses <see cref="Read(Span{byte})"/> cycle.
+    /// </summary>
+    /// <param name="output"></param>
+    /// <param name="count">Can be greater than <see cref="Stream.Length"/> of this <see cref="ModernStream"/>, but as default Read methods - will return real read bytes</param>
+    /// <param name="temporalBufferSize">Size of buffer if this method will pool some</param>
+    /// <param name="autoFlush"></param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentOutOfRangeException"></exception>
+    /// <exception cref="InvalidOperationException"></exception>
+    public virtual long Read(
+        Stream output, long count,
+        int temporalBufferSize = 8192, bool autoFlush = true)
+    {
+        if (count <= 0)
+            throw new ArgumentOutOfRangeException(nameof(count), "Must be positive (> 0)");
+        else if (temporalBufferSize <= 0)
+            throw new ArgumentOutOfRangeException(nameof(temporalBufferSize), "Must be positive (> 0)");
+        else if (!CanRead)
+            throw new InvalidOperationException("Input Stream can't read");
+        else if (!output.CanWrite)
+            throw new InvalidOperationException("Output Stream can't write");
+        else
+        {
+            byte[] temporalBuffer = ArrayPool<byte>.Shared.Rent(temporalBufferSize);
+            var slice = temporalBuffer.AsSpan(0, temporalBufferSize);
+            try
+            {
+                long read = 0;
+                while (count > 0)
+                {
+                    if (count < slice.Length)
+                        slice = slice[..(int)count];
+                    int readStep = Read(slice);
+                    read += readStep; count -= readStep;
+                    output.Write(slice[..readStep]); if (autoFlush) output.Flush();
+                    if (readStep == 0)
+                        break;
+                }
+
+                return read;
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(temporalBuffer);
+            }
+        }
+    }
+
     /// <inheritdoc/>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override void Write(byte[] buffer, int offset, int count)
@@ -119,6 +184,22 @@ public abstract class ModernStream : Stream
     }
     /// <inheritdoc/>
     public abstract override void Write(ReadOnlySpan<byte> buffer);
+
+    /// <summary>
+    /// Writes <paramref name="input"/> into this <see cref="ModernStream"/>.
+    /// As default uses <see cref="StreamExtensions.Write(Stream, Stream, long, int, bool)"/> where TOutput - this <see cref="ModernStream"/>
+    /// </summary>
+    /// <param name="input"></param>
+    /// <param name="count">Can be greater than <see cref="Stream.Length"/> of <paramref name="input"/>, but as default Read methods - will return real written bytes</param>
+    /// <param name="temporalBufferSize">Size of buffer if this method will pool some</param>
+    /// <param name="autoFlush"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public virtual long Write(
+        Stream input, long count,
+        int temporalBufferSize = 8192, bool autoFlush = true)
+
+        => input.Read(this, count, temporalBufferSize, autoFlush);
 
     #endregion
 
@@ -151,6 +232,58 @@ public abstract class ModernStream : Stream
     public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken ct = default)
         => ct.IsCancellationRequested ? ValueTask.FromCanceled<int>(ct) : ValueTask.FromResult(Read(buffer.Span));
 
+    /// <summary>
+    /// Reads this <see cref="ModernStream"/> into <paramref name="output"/>.
+    /// As default uses <see cref="ReadAsync(Memory{byte}, CancellationToken)"/> cycle.
+    /// </summary>
+    /// <param name="output"></param>
+    /// <param name="count">Can be greater than <see cref="Stream.Length"/> of this <see cref="ModernStream"/>, but as default Read methods - will return real read bytes</param>
+    /// <param name="temporalBufferSize">Size of buffer if this method will pool some</param>
+    /// <param name="autoFlush"></param>
+    /// <param name="ct"></param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentOutOfRangeException"></exception>
+    /// <exception cref="InvalidOperationException"></exception>
+    public virtual async ValueTask<long> ReadAsync(
+        Stream output, long count,
+        int temporalBufferSize = 8192, bool autoFlush = true, CancellationToken ct = default)
+    {
+        if (count <= 0)
+            throw new ArgumentOutOfRangeException(nameof(count), "Must be positive (> 0)");
+        else if (temporalBufferSize <= 0)
+            throw new ArgumentOutOfRangeException(nameof(temporalBufferSize), "Must be positive (> 0)");
+        else if (!CanRead)
+            throw new InvalidOperationException("Input Stream can't read");
+        else if (!output.CanWrite)
+            throw new InvalidOperationException("Output Stream can't write");
+        else
+        {
+            ct.ThrowIfCancellationRequested();
+            byte[] temporalBuffer = ArrayPool<byte>.Shared.Rent(temporalBufferSize);
+            var slice = temporalBuffer.AsMemory(0, temporalBufferSize);
+            try
+            {
+                long read = 0;
+                while (count > 0)
+                {
+                    if (count < slice.Length)
+                        slice = slice[..(int)count];
+                    int readStep = await ReadAsync(slice, ct).ConfigureAwait(false);
+                    read += readStep; count -= readStep;
+                    await output.WriteAsync(slice[..readStep], ct).ConfigureAwait(false); if (autoFlush) await output.FlushAsync(ct).ConfigureAwait(false);
+                    if (readStep == 0)
+                        break;
+                }
+
+                return read;
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(temporalBuffer);
+            }
+        }
+    }
+
     /// <inheritdoc/>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
     public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken ct = default)
@@ -167,6 +300,24 @@ public abstract class ModernStream : Stream
         Write(buffer.Span);
         return ValueTask.CompletedTask;
     }
+
+    /// <summary>
+    /// Writes <paramref name="input"/> into this <see cref="ModernStream"/>.
+    /// As default uses <see cref="StreamExtensions.WriteAsync(Stream, Stream, long, int, bool, CancellationToken)"/> where TOutput - this <see cref="ModernStream"/>
+    /// </summary>
+    /// <typeparam name="TInput"></typeparam>
+    /// <param name="input"></param>
+    /// <param name="count">Can be greater than <see cref="Stream.Length"/> of <paramref name="input"/>, but as default Read methods - will return real written bytes</param>
+    /// <param name="temporalBufferSize">Size of buffer if this method will pool some</param>
+    /// <param name="autoFlush"></param>
+    /// <param name="ct"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] //When type known by compiler it probably can see this attribute
+    public virtual ValueTask<long> WriteAsync(
+        Stream input, long count,
+        int temporalBufferSize = 8192, bool autoFlush = true, CancellationToken ct = default)
+
+        => input.ReadAsync(this, count, temporalBufferSize, autoFlush, ct);
 
     #endregion
 }

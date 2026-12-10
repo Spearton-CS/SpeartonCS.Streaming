@@ -3,7 +3,6 @@
 /// <summary>
 /// <see cref="WrappingStream{TUnderlying}"/>, but on write writes Postfix after input.
 /// </summary>
-[Obsolete("To be implemented")]
 public abstract class PostfixStream<TUnderlying> : WrappingStream<TUnderlying>
     where TUnderlying : Stream
 {
