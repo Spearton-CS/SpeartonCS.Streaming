@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="LiveTester/LiveTester.csproj" />
+  <Project Path="NUnitTests11_0/NUnitTests11_0.csproj" Id="600f8d52-96c1-4314-90ce-475727faba91" />
+  <Project Path="NUnitTests6_0/NUnitTests6_0.csproj" Id="34298692-b455-4155-b33c-aa8b32b80459" />
   <Project Path="SpeartonCS.Streaming/SpeartonCS.Streaming.csproj" />
 </Solution>
