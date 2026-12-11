@@ -30,6 +30,7 @@
 	- ## IgnoreLengthStream
 	- ## IgnoreCopyStream
 	- ## IgnoreGenericStream (every Ignore in [Flags] enum mutable setting)
+	- ## IgnoreAllStream
 
 - # *Wrapping.Restricting*
 
