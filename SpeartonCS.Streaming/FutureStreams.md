@@ -3,7 +3,6 @@
 # *Compositing*
 
 - # *Compositing.Sequential*
-
 	- # *Compositing.Sequential.Memory*
 
 - # *Compositing.Mirrored*
@@ -23,26 +22,10 @@
 # *Wrapping*
 
 - # *Wrapping.Ignoring*
-
-	- ## IgnoreReadStream
-	- ## IgnoreWriteStream
-	- ## IgnoreSeekStream, IgnorePosStream
-	- ## IgnoreLengthStream
-	- ## IgnoreCopyStream
-	- ## IgnoreGenericStream (every Ignore in [Flags] enum mutable setting)
-	- ## IgnoreAllStream
+	- ## IgnoreStream (every Ignore in [Flags] enum mutable setting)
 
 - # *Wrapping.Restricting*
-
-	- ## RestrictReadStream
-	- ## RestrictWriteStream
-	- ## RestrictSeekStream, RestrictPosStream
-	- ## RestrictLengthStream
-	- ## RestrictCopyStream
 	- ## RestrictGenericStream (every Restrict in [Flags] enum mutable setting)
-	- ## RestrictReadLimitStream
-	- ## RestrictWriteLimitStream
-	- ## RestrictLengthLimitStream _IDK HOW EXACTLY IT CAN LOOK, SO, PROBABLY CAN NOT BE IN 2.0.0_
 
 - # *Wrapping.Handling*
 
