@@ -14,6 +14,8 @@ public class BackupingStream<TSource, TBackup> : CompositingStream<TSource, Stre
 {
     public BackupingStream(TSource source, TBackup backup)
     {
+        ArgumentNullException.ThrowIfNull(source, nameof(source));
+        ArgumentNullException.ThrowIfNull(backup, nameof(backup));
         if (!source.CanRead && !source.CanWrite)
             throw new ArgumentException("SourceStream can't read OR write", nameof(source));
         if (!backup.CanWrite)
