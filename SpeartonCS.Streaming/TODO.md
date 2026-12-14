@@ -1,6 +1,5 @@
 ﻿- ### Wrapping/Handling/SubStream
-- ### Compositing/Mirrored/BackupingStream
-- ### Compositing/Mirrored/ParallelStream
 - ### Compositing/Sequential/Memory/FragmentedMemoryStream
 - ### Compositing/Sequential/FragmentedStream
 - ### Compositing/Sequential/SpillStream
+- ### Abstract stream IO such as Move, Copy and etc for blocks or whole streams.

@@ -56,3 +56,13 @@ public interface IWriteableStream<TSelf>
     /// </summary>
     public bool CanWrite { get; }
 }
+
+/// <summary>
+/// <see langword="interface"/> for generic-constainting or <see langword="is"/>-patterning on <see cref="Stream"/>s
+/// </summary>
+/// <typeparam name="TSelf"></typeparam>
+public interface IAsyncStream<TSelf>
+    where TSelf : Stream, IAsyncStream<TSelf>
+{
+
+}

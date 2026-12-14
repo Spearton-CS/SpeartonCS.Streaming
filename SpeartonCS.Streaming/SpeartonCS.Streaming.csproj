@@ -15,6 +15,9 @@
     <Authors>SpeartonCS</Authors>
     <Description>.NET 6-11 additional streams and other types for System.IO</Description>
     <PackageTags>net6.0;net7.0;net8.0;net9.0;net10.0;net11.0;dotnet;net;6;7;8;9;10;11;streaming;stream;io;system;additional;extension;extended;new;managed;safe</PackageTags>
+    <PackageProjectUrl>https://github.com/Spearton-CS/SpeartonCS.Streaming</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Spearton-CS/SpeartonCS.Streaming</RepositoryUrl>
+	<PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)'=='net6.0'">
@@ -42,6 +45,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+	<None Include="..\README.md" Pack="true" PackagePath="\" />
     <Folder Include="Compatibility\Net7\" />
     <Folder Include="Wrapping\Ignoring\" />
     <Folder Include="Wrapping\Restricting\" />

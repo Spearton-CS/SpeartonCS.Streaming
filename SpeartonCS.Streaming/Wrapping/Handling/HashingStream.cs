@@ -12,5 +12,5 @@ public abstract class HashingStream<TUnderlying> : WrappingStream<TUnderlying>
     /// <param name="underlying"></param>
     protected HashingStream(TUnderlying underlying) : base(underlying) { }
 
-    public abstract byte[] Hash { get; protected set; }
+    public abstract ReadOnlyMemory<byte> Hash { get; protected set; }
 }
