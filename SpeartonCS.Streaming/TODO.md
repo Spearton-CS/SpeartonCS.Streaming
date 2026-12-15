@@ -3,3 +3,4 @@
 - ### Compositing/Sequential/FragmentedStream
 - ### Compositing/Sequential/SpillStream
 - ### Abstract stream IO such as Move, Copy and etc for blocks or whole streams.
+- ### ReadAtLeast, ReadExactly, ReadAtLeastAsync, ReadExactlyAsync for StreamExtensions, ModernStream and Stream`<T>` based on Streams
